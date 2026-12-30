@@ -29,8 +29,19 @@ content.textContent="Hello World!";
 
 let maximized=false,previous={};
 
-makeButton("—","#ddd",()=>win.style.display="none");
-makeButton("□","#ddd",()=>{
+const makeButton=(symbol,hover,action)=>{
+const b=document.createElement("button");
+b.innerHTML=symbol;
+b.style.cssText="width:46px;height:38px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#222;transition:background .15s ease;padding:0;";
+b.onmouseenter=()=>b.style.background=hover;
+b.onmouseleave=()=>b.style.background="transparent";
+b.onclick=action;
+buttons.appendChild(b);
+};
+
+makeButton('<svg width="11" height="11" viewBox="0 0 12 12"><path d="M1 6h10" stroke="currentColor" stroke-width="1"/></svg>',"#e5e5e5",()=>win.style.display="none");
+
+makeButton('<svg width="10" height="10" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1"/></svg>',"#e5e5e5",()=>{
 if(!maximized){
 previous={top:win.style.top,left:win.style.left,width:win.style.width,height:win.style.height};
 Object.assign(win.style,{top:"0",left:"0",width:"100vw",height:"100vh",borderRadius:"0"});
@@ -40,7 +51,11 @@ win.style.borderRadius="8px";
 }
 maximized=!maximized;
 });
-makeButton("×","#e81123",()=>win.remove());
+
+makeButton('<svg width="11" height="11" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2L2 10" stroke="currentColor" stroke-width="1.2"/></svg>'," #e81123",()=>win.remove());
+
+buttons.children[2].onmouseenter=()=>buttons.children[2].style.cssText+="background:#e81123;color:white;";
+buttons.children[2].onmouseleave=()=>buttons.children[2].style.cssText+="background:transparent;color:#222;";
 
 title.append(name,buttons);
 win.append(title,content);
