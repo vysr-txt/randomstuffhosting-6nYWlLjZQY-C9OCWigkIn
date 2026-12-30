@@ -13,16 +13,6 @@ name.textContent="Waffle Window";
 const buttons=document.createElement("div");
 buttons.style.cssText="display:flex;height:100%;";
 
-const makeButton=(symbol,hover,action)=>{
-const b=document.createElement("button");
-b.textContent=symbol;
-b.style.cssText="width:46px;border:0;background:transparent;font-size:16px;cursor:pointer;color:#222;";
-b.onmouseenter=()=>b.style.background=hover;
-b.onmouseleave=()=>b.style.background="transparent";
-b.onclick=action;
-buttons.appendChild(b);
-};
-
 const content=document.createElement("div");
 content.style.cssText="padding:16px;height:calc(100% - 38px);box-sizing:border-box;overflow:auto;";
 content.textContent="Hello World!";
@@ -52,10 +42,14 @@ win.style.borderRadius="8px";
 maximized=!maximized;
 });
 
-makeButton('<svg width="11" height="11" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2L2 10" stroke="currentColor" stroke-width="1.2"/></svg>'," #e81123",()=>win.remove());
+makeButton('<svg width="11" height="11" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2L2 10" stroke="currentColor" stroke-width="1.2"/></svg>','#e81123',()=>win.remove());
 
-buttons.children[2].onmouseenter=()=>buttons.children[2].style.cssText+="background:#e81123;color:white;";
-buttons.children[2].onmouseleave=()=>buttons.children[2].style.cssText+="background:transparent;color:#222;";
+buttons.children[2].onmouseenter=()=>buttons.children[2].style.background="#e81123";
+buttons.children[2].onmouseenter=()=>buttons.children[2].style.color="#fff";
+buttons.children[2].onmouseleave=()=>{
+buttons.children[2].style.background="transparent";
+buttons.children[2].style.color="#222";
+};
 
 title.append(name,buttons);
 win.append(title,content);
