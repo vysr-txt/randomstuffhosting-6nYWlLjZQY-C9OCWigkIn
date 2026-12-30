@@ -1,0 +1,67 @@
+<div class="kitty-ui">
+  <img class="kitty-logo" src="logotext.png">
+
+  <div class="kitty-buttons">
+    <button class="kitty-primary">Start</button>
+    <button class="kitty-secondary">Settings</button>
+  </div>
+</div>
+
+<style>
+.kitty-ui {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+  background: #f7f8fa;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.kitty-logo {
+  width: 230px;
+  max-width: 70%;
+  object-fit: contain;
+}
+
+.kitty-buttons {
+  display: flex;
+  flex-direction: column;
+  width: 220px;
+  gap: 12px;
+}
+
+.kitty-buttons button {
+  height: 43px;
+  border: none;
+  border-radius: 7px;
+  font: 600 14px "Segoe UI", sans-serif;
+  cursor: pointer;
+  transition: background .15s, transform .15s;
+}
+
+.kitty-primary {
+  background: #2878e8;
+  color: white;
+}
+
+.kitty-primary:hover {
+  background: #1766d2;
+}
+
+.kitty-secondary {
+  background: #e2e4e8;
+  color: #333;
+}
+
+.kitty-secondary:hover {
+  background: #d3d6dc;
+}
+
+.kitty-buttons button:active {
+  transform: scale(.98);
+}
+</style>
