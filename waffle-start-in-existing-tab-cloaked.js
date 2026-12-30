@@ -39,7 +39,7 @@ win.animate([
 {transform:"translateY(0) scale(1)",opacity:1},
 {transform:"translateY(65vh) scale(.08)",opacity:0}
 ],{
-duration:300,
+duration:150,
 easing:"cubic-bezier(.4,0,1,1)",
 fill:"forwards"
 }).onfinish=()=>win.style.display="none";
@@ -80,7 +80,7 @@ win.animate([
 {transform:"translateY(65vh) scale(.08)",opacity:0},
 {transform:"translateY(0) scale(1)",opacity:1}
 ],{
-duration:350,
+duration:150,
 easing:"cubic-bezier(0,0,.2,1)",
 fill:"forwards"
 });
